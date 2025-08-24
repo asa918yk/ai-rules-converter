@@ -1,0 +1,69 @@
+{
+  "name": "ai-rules-converter",
+  "displayName": "AI Rules Converter",
+  "description": "Convert between AI Tools Rules",
+  "version": "0.0.1",
+  "publisher": "asa918yk",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onCommand:ai-rules-converter.convertToCursorRules",
+    "onCommand:ai-rules-converter.convertToVSCodeInstructions"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ai-rules-converter.convertToCursorRules",
+        "title": "Convert to Cursor Rules"
+      },
+      {
+        "command": "ai-rules-converter.convertToVSCodeInstructions",
+        "title": "Convert to VSCode Custom Instructions"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "ai-rules-converter.convertToCursorRules",
+          "when": "resourceFilename =~ /\\.instructions\\.md$/",
+          "group": "ai-rules-converter"
+        },
+        {
+          "command": "ai-rules-converter.convertToVSCodeInstructions",
+          "when": "resourceExtname == .mdc",
+          "group": "ai-rules-converter"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Rules Converter",
+      "properties": {
+        "ai-rules-converter.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API Key for converting rules"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.11.18",
+    "@types/vscode": "^1.74.0",
+    "@typescript-eslint/eslint-plugin": "^5.48.0",
+    "@typescript-eslint/parser": "^5.48.0",
+    "eslint": "^8.31.0",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "openai": "^4.20.0",
+    "gray-matter": "^4.0.3"
+  }
+}
